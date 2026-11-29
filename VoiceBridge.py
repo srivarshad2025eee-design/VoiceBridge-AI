@@ -36,13 +36,16 @@ st.markdown("""
     background: linear-gradient(135deg, #081225, #101D3A, #182650);
     color: #F8FAFC;
 }
+
 .block-container {
     max-width: 1100px;
     padding-top: 2rem;
 }
+
 h1, h2, h3, p, label {
     color: #F8FAFC !important;
 }
+
 .hero {
     background: linear-gradient(120deg, #14264B, #3730A3);
     border: 1px solid #5369A6;
@@ -51,20 +54,24 @@ h1, h2, h3, p, label {
     text-align: center;
     margin-bottom: 25px;
 }
+
 .hero h1 {
     font-size: 42px;
     font-weight: 800;
 }
+
 .hero p {
     color: #C7D2FE !important;
     font-size: 17px;
 }
+
 .panel {
     background: #14213D;
     border: 1px solid #31466F;
     border-radius: 18px;
     padding: 22px;
 }
+
 .stButton > button {
     width: 100%;
     background: linear-gradient(90deg, #06B6D4, #6366F1);
@@ -74,17 +81,10 @@ h1, h2, h3, p, label {
     font-weight: 700;
     min-height: 48px;
 }
+
 .stDownloadButton > button {
     width: 100%;
     border-radius: 12px;
-}
-.stTextArea textarea {
-    color: #111827 !important;
-    -webkit-text-fill-color: #111827 !important;
-    background-color: #F1F5F9 !important;
-}
-
-.stDownloadButton > button {
     color: #111827 !important;
     -webkit-text-fill-color: #111827 !important;
     background-color: #FFFFFF !important;
@@ -93,6 +93,27 @@ h1, h2, h3, p, label {
 .stDownloadButton > button p {
     color: #111827 !important;
 }
+
+/* Text area styling */
+.stTextArea textarea {
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
+    background-color: #F1F5F9 !important;
+}
+
+/* Info box styling */
+[data-testid="stAlert"] {
+    background-color: #FFFFFF !important;
+}
+
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] div,
+[data-testid="stAlert"] span {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+/* Footer */
 .footer {
     text-align: center;
     color: #94A3B8;
@@ -101,6 +122,7 @@ h1, h2, h3, p, label {
 </style>
 """, unsafe_allow_html=True)
 
+# ---------- HEADER ----------
 st.markdown("""
 <div class="hero">
     <h1>🎙️ VoiceBridge AI</h1>
@@ -109,6 +131,7 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
+# ---------- TASK SELECTION ----------
 st.markdown("### 🧭 Choose your communication task")
 
 task = st.selectbox(
@@ -117,6 +140,7 @@ task = st.selectbox(
 )
 
 st.caption(tasks[task])
+
 task_examples = {
     "Everyday communication": "Example: I need help with something.",
     "Leave request": "Example: I need leave for one day.",
@@ -128,6 +152,7 @@ task_examples = {
 
 st.info(task_examples[task])
 
+# ---------- LANGUAGE SETTINGS ----------
 st.markdown("### 🌐 Language settings")
 
 col1, col2 = st.columns(2)
@@ -151,6 +176,7 @@ with col2:
         index=0
     )
 
+# ---------- VOICE INPUT ----------
 st.markdown("### 🎤 Voice input")
 
 st.info("Select your task and languages, then record your message.")
@@ -187,6 +213,7 @@ if st.button("✨ Process my voice", use_container_width=True):
         except Exception as e:
             st.error(f"Speech recognition failed: {e}")
 
+# ---------- RECOGNIZED MESSAGE ----------
 if st.session_state.get("spoken_text"):
 
     st.markdown("### 📝 Recognized message")
@@ -221,6 +248,7 @@ if st.session_state.get("spoken_text"):
                 st.session_state["translated_text"] = (
                     translation.translated_text
                 )
+
                 st.session_state["target_language"] = target
 
             st.success("Translation completed!")
@@ -228,6 +256,7 @@ if st.session_state.get("spoken_text"):
         except Exception as e:
             st.error(f"Translation failed: {e}")
 
+# ---------- TRANSLATION RESULT ----------
 if st.session_state.get("translated_text"):
 
     st.markdown("### ✨ Ready-to-use message")
@@ -237,9 +266,10 @@ if st.session_state.get("translated_text"):
     )
 
     st.code(
-    st.session_state["translated_text"],
-    language=None
+        st.session_state["translated_text"],
+        language=None
     )
+
     st.download_button(
         "⬇️ Download message",
         data=st.session_state["translated_text"],
@@ -247,6 +277,7 @@ if st.session_state.get("translated_text"):
         mime="text/plain"
     )
 
+# ---------- FOOTER ----------
 st.markdown("""
 <div class="footer">
     VOICEBRIDGE AI · Powered by Sarvam AI<br>
