@@ -8,44 +8,62 @@ st.set_page_config(
     layout="wide"
 )
 
-# ---------- DESIGN ----------
+languages = {
+    "Tamil": "ta-IN",
+    "English": "en-IN",
+    "Hindi": "hi-IN",
+    "Telugu": "te-IN",
+    "Malayalam": "ml-IN",
+    "Kannada": "kn-IN",
+    "Bengali": "bn-IN",
+    "Marathi": "mr-IN",
+    "Gujarati": "gu-IN",
+    "Punjabi": "pa-IN"
+}
+
+tasks = {
+    "Everyday communication": "Speak naturally to communicate everyday needs.",
+    "Leave request": "Speak your leave request.",
+    "Travel & directions": "Ask for travel help or directions.",
+    "Shopping & services": "Communicate shopping or service requirements.",
+    "Appointment request": "Request or discuss an appointment.",
+    "General request": "Speak any general request."
+}
+
 st.markdown("""
 <style>
 .stApp {
-    background: linear-gradient(135deg, #0B1026, #172554, #312E81);
-    color: white;
+    background: linear-gradient(135deg, #081225, #101D3A, #182650);
+    color: #F8FAFC;
 }
 .block-container {
-    max-width: 1050px;
+    max-width: 1100px;
     padding-top: 2rem;
 }
 h1, h2, h3, p, label {
-    color: white !important;
+    color: #F8FAFC !important;
 }
 .hero {
-    text-align: center;
-    padding: 35px 15px;
-    background: linear-gradient(120deg, #172554, #4338CA);
-    border: 1px solid #6478D8;
+    background: linear-gradient(120deg, #14264B, #3730A3);
+    border: 1px solid #5369A6;
     border-radius: 22px;
+    padding: 30px;
+    text-align: center;
     margin-bottom: 25px;
 }
 .hero h1 {
-    font-size: 46px;
+    font-size: 42px;
     font-weight: 800;
-    margin-bottom: 8px;
 }
 .hero p {
     color: #C7D2FE !important;
     font-size: 17px;
 }
-.feature {
-    background: #18264A;
-    border: 1px solid #344875;
-    border-radius: 16px;
-    padding: 18px;
-    text-align: center;
-    margin-bottom: 12px;
+.panel {
+    background: #14213D;
+    border: 1px solid #31466F;
+    border-radius: 18px;
+    padding: 22px;
 }
 .stButton > button {
     width: 100%;
@@ -53,121 +71,104 @@ h1, h2, h3, p, label {
     color: white;
     border: none;
     border-radius: 12px;
-    padding: 12px;
     font-weight: 700;
+    min-height: 48px;
 }
-.stButton > button:hover {
-    border: 1px solid #67E8F9;
-    color: white;
+.stDownloadButton > button {
+    width: 100%;
+    border-radius: 12px;
 }
-.result-card {
-    background: #18264A;
-    border: 1px solid #3B5285;
-    border-radius: 15px;
-    padding: 20px;
-    margin-top: 12px;
-    color: white;
+.stTextArea textarea {
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
+    background-color: #F1F5F9 !important;
+}
+
+.stDownloadButton > button {
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
+    background-color: #FFFFFF !important;
+}
+
+.stDownloadButton > button p {
+    color: #111827 !important;
 }
 .footer {
     text-align: center;
-    color: #A5B4FC;
+    color: #94A3B8;
     padding: 25px;
-    font-size: 13px;
 }
 </style>
 """, unsafe_allow_html=True)
 
-# ---------- LANGUAGES ----------
-languages = {
-    "Tamil 🇮🇳": "ta-IN",
-    "English 🌐": "en-IN",
-    "Hindi 🇮🇳": "hi-IN",
-    "Telugu 🇮🇳": "te-IN",
-    "Malayalam 🇮🇳": "ml-IN",
-    "Kannada 🇮🇳": "kn-IN",
-    "Bengali 🇮🇳": "bn-IN",
-    "Marathi 🇮🇳": "mr-IN",
-    "Gujarati 🇮🇳": "gu-IN",
-    "Punjabi 🇮🇳": "pa-IN"
-}
-
-# ---------- HEADER ----------
 st.markdown("""
 <div class="hero">
     <h1>🎙️ VoiceBridge AI</h1>
-    <p>Your Voice. Any Language. No Barriers.</p>
-    <p>Speak naturally. Understand globally.</p>
+    <p>Voice-first Everyday Communication Assistant</p>
+    <p>Speak naturally. Complete everyday communication across languages.</p>
 </div>
 """, unsafe_allow_html=True)
 
-# ---------- FEATURES ----------
-c1, c2, c3 = st.columns(3)
+st.markdown("### 🧭 Choose your communication task")
 
-with c1:
-    st.markdown("""
-    <div class="feature">
-    <h2>🎤</h2>
-    <b>Voice Recognition</b>
-    <p>Convert speech into text</p>
-    </div>
-    """, unsafe_allow_html=True)
+task = st.selectbox(
+    "What do you want to do?",
+    list(tasks.keys())
+)
 
-with c2:
-    st.markdown("""
-    <div class="feature">
-    <h2>🌍</h2>
-    <b>Multilingual AI</b>
-    <p>Translate across languages</p>
-    </div>
-    """, unsafe_allow_html=True)
+st.caption(tasks[task])
+task_examples = {
+    "Everyday communication": "Example: I need help with something.",
+    "Leave request": "Example: I need leave for one day.",
+    "Travel & directions": "Example: How can I reach the railway station?",
+    "Shopping & services": "Example: I would like to buy this item.",
+    "Appointment request": "Example: I need an appointment tomorrow.",
+    "General request": "Example: Could you please help me?"
+}
 
-with c3:
-    st.markdown("""
-    <div class="feature">
-    <h2>⚡</h2>
-    <b>Simple Experience</b>
-    <p>Easy voice-based interaction</p>
-    </div>
-    """, unsafe_allow_html=True)
+st.info(task_examples[task])
 
-st.write("")
-st.subheader("✨ Start Your Translation")
+st.markdown("### 🌐 Language settings")
 
-# ---------- LANGUAGE SELECTION ----------
-left, right = st.columns(2)
+col1, col2 = st.columns(2)
 
-with left:
+with col1:
     source = st.selectbox(
-        "🎯 Speak in",
+        "Speak in",
         list(languages.keys()),
         index=0
     )
 
-with right:
+with col2:
     target_options = [
-        lang for lang in languages if lang != source
+        language for language in languages
+        if language != source
     ]
+
     target = st.selectbox(
-        "🌐 Translate into",
+        "Translate into",
         target_options,
         index=0
     )
 
-st.write("")
+st.markdown("### 🎤 Voice input")
 
-# ---------- VOICE INPUT ----------
-st.markdown("### 🎙️ Record Your Voice")
-audio = st.audio_input("Tap below to record your message")
+st.info("Select your task and languages, then record your message.")
 
-if st.button("✨ Convert Speech to Text"):
+audio = st.audio_input("Record your voice")
+
+if st.button("✨ Process my voice", use_container_width=True):
+
     if audio is None:
         st.warning("Please record your voice first.")
+
     else:
         try:
-            with st.spinner("Listening to your voice..."):
-                client = SarvamAI(
-                    api_subscription_key=st.secrets["SARVAM_API_KEY"]
-                )
+            client = SarvamAI(
+                api_subscription_key=st.secrets["SARVAM_API_KEY"]
+            )
+
+            with st.spinner("Recognizing your speech..."):
 
                 result = client.speech_to_text.transcribe(
                     file=audio,
@@ -178,30 +179,35 @@ if st.button("✨ Convert Speech to Text"):
 
                 st.session_state["spoken_text"] = result.transcript
                 st.session_state["spoken_language"] = source
+                st.session_state["task"] = task
                 st.session_state.pop("translated_text", None)
 
-            st.success("Speech converted successfully!")
+            st.success("Speech recognized successfully!")
 
         except Exception as e:
             st.error(f"Speech recognition failed: {e}")
 
-# ---------- TRANSCRIPT ----------
 if st.session_state.get("spoken_text"):
-    st.markdown("### 📝 Recognized Speech")
 
-    st.markdown(
-        f'<div class="result-card">{st.session_state["spoken_text"]}</div>',
-        unsafe_allow_html=True
+    st.markdown("### 📝 Recognized message")
+
+    st.text_area(
+        "Your speech",
+        value=st.session_state["spoken_text"],
+        height=130,
+        disabled=True
     )
 
-    st.write("")
+    st.markdown("### 🌍 Translation")
 
-    if st.button("🌍 Translate Text"):
+    if st.button("Translate my message"):
+
         try:
+            client = SarvamAI(
+                api_subscription_key=st.secrets["SARVAM_API_KEY"]
+            )
+
             with st.spinner("Translating your message..."):
-                client = SarvamAI(
-                    api_subscription_key=st.secrets["SARVAM_API_KEY"]
-                )
 
                 translation = client.text.translate(
                     input=st.session_state["spoken_text"],
@@ -215,32 +221,35 @@ if st.session_state.get("spoken_text"):
                 st.session_state["translated_text"] = (
                     translation.translated_text
                 )
+                st.session_state["target_language"] = target
 
             st.success("Translation completed!")
 
         except Exception as e:
             st.error(f"Translation failed: {e}")
 
-# ---------- TRANSLATION RESULT ----------
 if st.session_state.get("translated_text"):
-    st.markdown("### ✨ Your Translation")
+
+    st.markdown("### ✨ Ready-to-use message")
 
     st.markdown(
-        f'<div class="result-card">{st.session_state["translated_text"]}</div>',
-        unsafe_allow_html=True
+        f"**Task:** {st.session_state.get('task', task)}"
     )
 
+    st.code(
+    st.session_state["translated_text"],
+    language=None
+    )
     st.download_button(
-        "⬇️ Download Translation",
+        "⬇️ Download message",
         data=st.session_state["translated_text"],
-        file_name="VoiceBridge_Translation.txt",
+        file_name="VoiceBridge_Message.txt",
         mime="text/plain"
     )
 
-# ---------- FOOTER ----------
 st.markdown("""
 <div class="footer">
-    VOICEBRIDGE AI | Powered by Sarvam AI<br>
-    Connecting People Through Language
+    VOICEBRIDGE AI · Powered by Sarvam AI<br>
+    Everyday communication made accessible through voice.
 </div>
 """, unsafe_allow_html=True)
