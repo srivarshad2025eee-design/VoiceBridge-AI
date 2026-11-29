@@ -197,7 +197,7 @@ if st.button("✨ Process my voice", use_container_width=True):
             with st.spinner("Recognizing your speech..."):
 
                 result = client.speech_to_text.transcribe(
-                    file=audio,
+                    file=("recording.wav", audio.getvalue(), "audio/wav"),
                     model="saaras:v4",
                     language_code=languages[source],
                     mode="transcribe"
